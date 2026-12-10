@@ -75,6 +75,11 @@ spawn-at-startup "systemctl" "--user" "start" "dms.service"
 // Thunderbird (flatpak) at login.
 spawn-at-startup "flatpak" "run" "org.mozilla.thunderbird"
 
+// LocalSend (flatpak) at login, hidden in the tray: it must be running for the
+// phone to discover the machine. Its own "start at login" toggle cannot work
+// under Flatpak (it writes inside the sandbox), so niri starts it here.
+spawn-at-startup "flatpak" "run" "org.localsend.localsend_app" "--hidden"
+
 switch-events {
     lid-close { spawn "dms" "ipc" "lock" "lock"; }
 }
