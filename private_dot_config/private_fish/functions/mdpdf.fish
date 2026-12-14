@@ -41,7 +41,7 @@ th { background: #f6f8fa; }
 
     # pandoc lancia il motore via shell (SIP droppa DYLD_*): HTML con pandoc, PDF con weasyprint diretto
     set html $tmpdir/out.html
-    pandoc $src -s -o $html \
+    pandoc $src -f markdown+lists_without_preceding_blankline -s -o $html \
         --css=$css \
         --syntax-highlighting=pygments \
         --metadata pagetitle=$name
