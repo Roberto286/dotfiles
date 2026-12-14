@@ -10,6 +10,10 @@ function mdpdf --description 'Markdown -> PDF di sola lettura in /tmp, poi lo ap
         end
     end
 
+    # weasyprint (mise/pipx) trova pango via dlopen: su macOS le lib brew non sono nel path di default.
+    # --pdf-engine punta al binario reale perche' lo shim di mise perde DYLD_*
+    test -d /opt/homebrew/lib; and set -lx DYLD_FALLBACK_LIBRARY_PATH /opt/homebrew/lib
+
     set src $argv[1]
     set name (path basename -E $src)
     set out /tmp/$name.pdf
@@ -37,7 +41,7 @@ th { background: #f6f8fa; }
     command rm -f $out
 
     pandoc $src -o $out \
-        --pdf-engine=weasyprint \
+        --pdf-engine=(mise which weasyprint) \
         --css=$css \
         --syntax-highlighting=pygments \
         --resource-path=(path dirname $src) \

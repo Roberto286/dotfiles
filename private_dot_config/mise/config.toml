@@ -22,6 +22,8 @@ uv = "latest"
 "pipx:headroom-ai" = { version = "latest", extras = "all", uvx_args = "--python 3.14" }
 cargo-binstall = "latest"
 "pipx:ruff" = "latest"
+"pipx:weasyprint" = "latest"
+pandoc = "latest"
 lazygit = "latest"
 lazydocker = "latest"
 "go:golang.org/x/tools/gopls" = "0.24.0"
@@ -35,6 +37,3 @@ idiomatic_version_file_enable_tools = ["node"]
 
 [settings.npm]
 package_manager = "npm"
-
-[settings.self_update]
-auto = true
