@@ -22,5 +22,8 @@ if test -d "$HOME/.local/bin"
     fish_add_path $HOME/.local/bin
 end
 
-mise activate fish | source
+if type -q mise
+    mise activate fish | source
+end
+
 zoxide init fish | source
