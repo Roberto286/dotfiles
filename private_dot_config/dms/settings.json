@@ -401,10 +401,6 @@
           "showBatteryIcon": false,
           "showPrinterIcon": false,
           "showScreenSharingIcon": true
-        },
-        {
-          "id": "fawosUpdate",
-          "enabled": true
         }
       ],
       "spacing": 4,
@@ -949,7 +945,7 @@
   "blurBorderEnabled": true,
   "blurEnabled": false,
   "blurBorderSeeded": true,
-  "blurStrength": 75,
+  "blurStrength": 0,
   "radiusMode": "scale",
   "focusRingEnabled": true,
   "scrollbarsEnabled": true,
@@ -961,7 +957,7 @@
   "niriOverviewLauncherStyle": "full",
   "dankLauncherV2ShowSourceBadges": false,
   "launcherEnterAction": "focus",
-  "updaterCheckOnStart": true,
+  "updaterCheckOnStart": false,
   "powerMenuFirmwareSetup": false,
   "greeterPamExternallyManaged": false,
   "lockPamExternallyManaged": false,

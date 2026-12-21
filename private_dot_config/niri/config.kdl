@@ -55,9 +55,9 @@ layout {
     }
 
     shadow {
-        softness 30
+        softness 10
 
-        spread 5
+        spread 2
 
         offset x=0 y=5
 
